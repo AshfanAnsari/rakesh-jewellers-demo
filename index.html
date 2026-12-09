@@ -74,49 +74,53 @@
     .sn-eyebrow { color: #A97E2F; }
     ::selection { background: #B08A3E; color: #FFF8E8; }
 
-    /* RAKESH LOADER — Cup2Eat Demo-7 loading pattern: full-screen brand
-       screen, wordmark letters stagger in, tagline rises under it, exit is
-       a slide-up. Skin: deep velvet blue + gold — the colours of their
-       jewellery boxes and emblem. Progress is REAL — driven by preloading
-       the catalogue images in the loader script at the end of body, so no
-       photo pops in late. */
+    /* RAKESH LOADER v3 — the house loader standard (user-approved
+       2026-12-09 on Eagle v3): the Cup2Eat Demo-7 intro recipe, VERIFIED
+       from the actual v12.1 bundle — PURE TYPOGRAPHY. The intro holds
+       only the wordmark letters + tagline on a FLAT solid stage; no
+       photo, no emblem badge, no ring, no sweep (the old deep-blue
+       RJ-badge loader is replaced). Verified timeline: letters from
+       {opacity 0, y 90, scale .6, rotate 8}, .75s, back.out(1.7),
+       stagger .055, delay .08; tagline from {opacity 0, y 16}, .6s,
+       power3.out, at .65s; exit slides the stage up (.7s,
+       power4.inOut). House addition: progress is REAL (image preload
+       completions, script at end of body) shown quietly — small % +
+       hairline at the bottom edge only. Rakesh skin per the standard:
+       flat ivory-marble stage #F6EBD3, velvet-blue ink, gold tagline.
+       CSS easings approximate the GSAP curves: back.out(1.7) ≈
+       cubic-bezier(.34,1.45,.64,1); power3.out ≈
+       cubic-bezier(.215,.61,.355,1); power4.inOut ≈
+       cubic-bezier(.76,0,.24,1). */
     #rjLoader {
       position: fixed; inset: 0; z-index: 999; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-      background: radial-gradient(120% 90% at 50% 0%, #27406E 0%, #16294D 55%, #0A1428 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 24px 56px;
+      background: #F6EBD3;
       transition: transform .7s cubic-bezier(.76, 0, .24, 1);
     }
     #rjLoader.rj-done { transform: translateY(-100%); }
-    .rj-badge-wrap {
-      position: relative; width: 112px; height: 112px; border-radius: 50%; overflow: hidden;
-      border: 2px solid rgba(223, 192, 132, .9); box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
-      animation: rjBadgeIn .8s cubic-bezier(.2, .9, .3, 1.2) both;
-    }
-    .rj-badge { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .rj-badge-wrap::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 62%);
-      transform: translateX(-130%); animation: rjSweep 2.2s ease-in-out infinite;
-    }
-    @keyframes rjSweep { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
-    @keyframes rjBadgeIn { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
     .rj-word {
-      display: flex; font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif; font-weight: 700;
-      font-size: clamp(30px, 9vw, 44px); letter-spacing: .14em; color: #E9CF9A; line-height: 1;
+      transform: translateX(.16em);
+      display: flex; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
+      font-size: clamp(38px, 11vw, 58px); letter-spacing: .32em; color: #1B2A4A; line-height: 1;
     }
-    .rj-word span { display: inline-block; opacity: 0; animation: rjLetter .7s cubic-bezier(.2, .9, .3, 1.35) forwards; }
-    @keyframes rjLetter { from { opacity: 0; transform: translateY(46px) scale(.6) rotate(6deg); } to { opacity: 1; transform: none; } }
+    .rj-word span { display: inline-block; opacity: 0; animation: rjLetter .75s cubic-bezier(.34, 1.45, .64, 1) forwards; }
+    @keyframes rjLetter { from { opacity: 0; transform: translateY(90px) scale(.6) rotate(8deg); } to { opacity: 1; transform: none; } }
     .rj-tag {
+      margin-top: 15px; text-align: center;
       font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600;
-      font-size: clamp(19px, 5.4vw, 25px); color: #C9A44E; transform: rotate(-2deg);
-      opacity: 0; animation: rjTag .6s ease-out .75s forwards;
+      font-size: clamp(19px, 5.4vw, 25px); color: #A97E2F;
+      opacity: 0; animation: rjTag .6s cubic-bezier(.215, .61, .355, 1) .65s forwards;
     }
-    @keyframes rjTag { from { opacity: 0; transform: rotate(-2deg) translateY(14px); } to { opacity: 1; transform: rotate(-2deg) none; } }
-    .rj-progress { width: min(240px, 62vw); height: 2px; background: rgba(201, 164, 78, .22); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+    @keyframes rjTag { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .rj-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(169, 126, 47, .16); }
     #rjBar { height: 100%; width: 0%; background: linear-gradient(90deg, #B08A3E, #DFC084); transition: width .25s ease; }
-    .rj-pct { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .28em; color: #C9A44E; }
+    .rj-pct {
+      position: absolute; left: 0; right: 0; bottom: 15px; text-align: center; transform: translateX(.16em);
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .32em; color: rgba(27, 42, 74, .5);
+    }
     @media (prefers-reduced-motion: reduce) {
-      .rj-badge-wrap, .rj-badge-wrap::after, .rj-word span, .rj-tag { animation: none !important; opacity: 1 !important; }
+      .rj-word span, .rj-tag { animation: none !important; opacity: 1 !important; }
       #rjLoader { transition: none; }
     }
 
@@ -369,13 +373,16 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between studio-backdrop">
 
-  <!-- RAKESH LOADER (Cup2Eat Demo-7 pattern; real image preloading — see script at end of body) -->
+  <!-- RAKESH LOADER v3 (house standard, user-approved 2026-12-09:
+       Cup2Eat Demo-7 intro recipe — pure typography on a flat
+       ivory-marble stage, velvet-blue wordmark pop + gold tagline
+       rise, quiet bottom-edge progress; NO emblem badge. Real image
+       preloading — see script at end of body) -->
   <div id="rjLoader" role="button" aria-label="Skip loading" title="Tap to skip">
-    <div class="rj-badge-wrap"><img class="rj-badge" src="assets/logo-badge.jpg" alt="Rakesh Jewellers emblem" /></div>
-    <div class="rj-word" aria-hidden="true"><span style="animation-delay:.05s">R</span><span style="animation-delay:.11s">A</span><span style="animation-delay:.17s">K</span><span style="animation-delay:.23s">E</span><span style="animation-delay:.29s">S</span><span style="animation-delay:.35s">H</span></div>
+    <div class="rj-word" aria-hidden="true"><span style="animation-delay:.08s">R</span><span style="animation-delay:.135s">A</span><span style="animation-delay:.19s">K</span><span style="animation-delay:.245s">E</span><span style="animation-delay:.30s">S</span><span style="animation-delay:.355s">H</span></div>
     <p class="rj-tag">A Legacy Since 1980 · Pathankot</p>
-    <div class="rj-progress"><div id="rjBar"></div></div>
     <p class="rj-pct"><span id="rjPct">0%</span></p>
+    <div class="rj-progress"><div id="rjBar"></div></div>
   </div>
 
 
